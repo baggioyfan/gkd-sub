@@ -3,7 +3,7 @@
 {
   "id": 9527,
   "name": "我的规则",
-  "version": 15,
+  "version": 16,
   "author": "YF",
   "categories": [],
   "globalGroups": [
@@ -155,6 +155,22 @@
               "key": 0,
               // 通知权限引导弹窗，不限 Activity；点「暂不开启」跳过。「暂不开启」文字在 TextView 子节点，故锚定其可点击父容器
               "matches": "TextView[text=\"暂不开启\"] < [clickable=true]",
+              "action": "clickNode"
+            }
+          ]
+        },
+        {
+          "key": 1,
+          "name": "关闭好评引导弹窗",
+          "desc": "点掉「喜欢「红果免费短剧」吗」好评弹窗右上角的关闭 X（「我要反馈/五星好评」不能点）",
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "key": 0,
+              // 关闭 X 是可点击 ImageView，为标题所在 LinearLayout 的前置兄弟(+n)，vid 全是混淆 id 不能用；
+              // 已用 @gkd-kit/selector 在平板快照上实测：唯一命中该 X (1241,467)-(1274,500)
+              "matches": "@ImageView[clickable=true] +n LinearLayout > [text^=\"喜欢「红果免费短剧」吗\"]",
               "action": "clickNode"
             }
           ]
