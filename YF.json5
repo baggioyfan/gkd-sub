@@ -3,7 +3,7 @@
 {
   "id": 9527,
   "name": "我的规则",
-  "version": 16,
+  "version": 17,
   "author": "YF",
   "categories": [],
   "globalGroups": [
@@ -111,6 +111,22 @@
               "key": 1,
               "activityIds": "com.mc10086.cmcc.view.tabs.AppTabFragment",
               "matches": "[vid=\"close_btn\"][clickable=true]",
+              "action": "clickNode"
+            }
+          ]
+        },
+        {
+          "key": 1,
+          "name": "关闭推送通知引导",
+          "desc": "点掉「开启推送通知」弹窗右上角的关闭 X 跳过（「仅服务提醒/开启全部通知」都是去开通知，不能点）",
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "key": 0,
+              // 快照 2026-12-05（v12.5.6）：弹窗文字/按钮全是图片渲染的（取不到文字），只能用 vid。
+              // 关闭 X 锚定为 rl_top_bg 的前置兄弟，防止别处同名 vid 误点；已用官方 selector 实测唯一命中
+              "matches": "@ImageView[vid=\"iv_top_close\"][clickable=true] +n [vid=\"rl_top_bg\"]",
               "action": "clickNode"
             }
           ]
